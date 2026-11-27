@@ -11,3 +11,9 @@ Shows the Moon Nakshatra for any date in local time for a chosen place (default 
 - Range: 1900 to 2100.
 
 `index.html` is the bundled page. `src/` holds the calculation module and React component it was built from.
+
+## Install as a phone app
+
+Open the live page in Chrome (Android) and choose "Install app" or "Add to Home screen" from the menu. On iPhone, open it in Safari, tap Share, then "Add to Home Screen". It opens full screen with its own icon and works offline after the first visit.
+
+After rebuilding `index.html`, run `python3 add_pwa.py index.html` to re-add the app tags.
