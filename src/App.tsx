@@ -243,7 +243,7 @@ function DayView({ now, city }: { now: number; city: City }) {
                   {live && <span className="ml-2 bg-stone-900 px-1.5 py-0.5 text-xs text-white">NOW</span>}
                 </div>
                 <span className={`border px-2 py-0.5 text-sm font-medium ${natureStyle[t.nature]}`}>
-                  {t.name} Tara · {t.nature}
+                  {t.name} ({t.si}) Tara · {t.nature}
                 </span>
               </div>
               <dl className="mt-3 grid grid-cols-[4rem_1fr] gap-y-1 text-sm">
@@ -269,7 +269,7 @@ function DayView({ now, city }: { now: number; city: City }) {
               return (
                 <tr key={c} className="border-b border-stone-200">
                   <td className="p-2 font-mono">{c}, {c + 9}, {c + 18}</td>
-                  <td className="p-2">{x.name}</td>
+                  <td className="p-2">{x.name} ({x.si})</td>
                   <td className="p-2">{x.nature}</td>
                 </tr>
               )

@@ -135,15 +135,15 @@ export function spans(fromMs, toMs) {
 }
 
 export const TARAS = [
-  { name: "Parama Mitra", nature: "Favourable", meaning: "Great friend, best support" },
-  { name: "Janma", nature: "Mixed", meaning: "Birth star, body and mind. Avoided for new starts" },
-  { name: "Sampat", nature: "Favourable", meaning: "Wealth, prosperity" },
-  { name: "Vipat", nature: "Adverse", meaning: "Danger, obstacles, loss" },
-  { name: "Kshema", nature: "Favourable", meaning: "Well-being, safety" },
-  { name: "Pratyari", nature: "Adverse", meaning: "Obstruction, opposition" },
-  { name: "Sadhana", nature: "Favourable", meaning: "Accomplishment, success of effort" },
-  { name: "Naidhana", nature: "Most adverse", meaning: "Destruction, danger. Avoided most of all" },
-  { name: "Mitra", nature: "Favourable", meaning: "Friend, help" },
+  { name: "Parama Mitra", si: "Parama Mytri", nature: "Favourable", meaning: "Great friend, best support" },
+  { name: "Janma", si: "Upan Nekatha", nature: "Mixed", meaning: "Birth star, body and mind. Avoided for new starts" },
+  { name: "Sampat", si: "Sampath", nature: "Favourable", meaning: "Wealth, prosperity" },
+  { name: "Vipat", si: "Vipath", nature: "Adverse", meaning: "Danger, obstacles, loss" },
+  { name: "Kshema", si: "Kshema", nature: "Favourable", meaning: "Well-being, safety" },
+  { name: "Pratyari", si: "Pratyari", nature: "Adverse", meaning: "Obstruction, opposition" },
+  { name: "Sadhana", si: "Sadhaka", nature: "Favourable", meaning: "Accomplishment, success of effort" },
+  { name: "Naidhana", si: "Vada", nature: "Most adverse", meaning: "Destruction, danger. Avoided most of all" },
+  { name: "Mitra", si: "Mytri", nature: "Favourable", meaning: "Friend, help" },
 ];
 export function tara(birthIdx, dayIdx) {
   const count = ((dayIdx - birthIdx + 27) % 27) + 1;
