@@ -84,6 +84,13 @@ export const NAKSHATRAS = [
   "Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha",
   "Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati",
 ];
+// Sinhala (Sri Lankan) names, romanised, same order as NAKSHATRAS
+export const SINHALA = [
+  "Aswida","Berana","Kethi","Rehena","Muwasirasa","Ada","Punawasa","Pusa","Aslisa",
+  "Ma","Puwapal","Uthrapal","Hatha","Sitha","Sa","Wisa","Anura","Deta",
+  "Mula","Puwasala","Uthrasala","Suwana","Denata","Siyawasa","Puwaputupa","Uthraputupa","Rewathi",
+];
+export const nakLabel = (i) => `${NAKSHATRAS[i]} (${SINHALA[i]})`;
 export const LORDS = ["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
 const SPAN = 360 / 27;
 

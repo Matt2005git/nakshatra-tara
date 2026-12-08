@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from 'react'
 // @ts-ignore plain JS module
-import { NAKSHATRAS, LORDS, spans, tara, TARAS } from '@/lib/astro.js'
+import { NAKSHATRAS, LORDS, spans, tara, TARAS, nakLabel } from '@/lib/astro.js'
 // @ts-ignore plain JS module
 import { positions, sunTimes, rahuKaal } from '@/lib/planets.js'
 
@@ -197,7 +197,7 @@ function DayView({ now, city }: { now: number; city: City }) {
             className="mt-1 w-full border border-stone-300 bg-white px-2 py-1.5"
           >
             {NAKSHATRAS.map((n: string, i: number) => (
-              <option key={n} value={i}>{i + 1}. {n} ({LORDS[i % 9]})</option>
+              <option key={n} value={i}>{i + 1}. {nakLabel(i)}, {LORDS[i % 9]}</option>
             ))}
           </select>
           <span className="mt-1 block text-xs text-stone-500">Remembered on this phone.</span>
@@ -238,7 +238,7 @@ function DayView({ now, city }: { now: number; city: City }) {
             <div key={r.start} className={`border bg-white p-4 ${live ? 'border-stone-900 ring-1 ring-stone-900' : 'border-stone-300'}`}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <span className="font-serif text-xl">{r.name}</span>
+                  <span className="font-serif text-xl">{nakLabel(r.idx)}</span>
                   <span className="ml-2 text-sm text-stone-500">#{r.idx + 1}, lord {r.lord}</span>
                   {live && <span className="ml-2 bg-stone-900 px-1.5 py-0.5 text-xs text-white">NOW</span>}
                 </div>
@@ -252,7 +252,7 @@ function DayView({ now, city }: { now: number; city: City }) {
                 <dt className="text-stone-500">Ends</dt>
                 <dd className="font-mono">{fmtTime(tz, r.end)} {tzLabel(tz, r.end)}</dd>
                 <dt className="text-stone-500">Tara</dt>
-                <dd>Count {t.count} from {NAKSHATRAS[birth]}. {t.meaning}.</dd>
+                <dd>Count {t.count} from {nakLabel(birth)}. {t.meaning}.</dd>
               </dl>
             </div>
           )
@@ -337,7 +337,7 @@ function PlanetsView({ now, city }: { now: number; city: City }) {
                 <td className="p-2 font-medium">{r.name}{r.retro && r.key !== 'Rahu' && r.key !== 'Ketu' ? ' (R)' : ''}</td>
                 <td className="hidden p-2 font-mono sm:table-cell">{dms(r.lon)}</td>
                 <td className="p-2"><span className="font-mono">{dms(r.inSign)}</span> {r.signName}</td>
-                <td className="p-2">{r.nakName} {r.pada}</td>
+                <td className="p-2">{nakLabel(r.nak)} {r.pada}</td>
               </tr>
             ))}
           </tbody>
