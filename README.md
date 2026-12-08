@@ -28,6 +28,7 @@ node tests/rahu_kaal_textbook.mjs               # Rahu Kaal rule, 14 textbook wi
 node tests/dump_positions.mjs && python3 tests/verify_vs_swisseph.py   # needs pip install pyswisseph
 node tests/check_calendar.mjs <calendar.md>     # optional, 2026 Nakshatra changes vs a New York calendar
 python3 tests/smoke_test.py                     # needs pip install playwright; playwright install chromium
+python3 tests/site_down_test.py                 # app still opens if the site returns 404 or is unreachable
 ```
 
 Source: `app/src/App.tsx` (interface), `app/src/lib/astro.js` (Moon, Nakshatra, Tara, Sinhala names), `app/src/lib/planets.js` (planets, Ascendant, node, sunrise, Rahu Kaal).
