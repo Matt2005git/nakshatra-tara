@@ -140,8 +140,8 @@ export default function App() {
         <p className="mt-8 text-xs leading-relaxed text-stone-500">
           Calculated on your device. Moon Nakshatra checked against all 362 changes in the Astroved 2026 calendar
           (within 1 minute). Planets, Ascendant and Rahu (true node) checked against Swiss Ephemeris from 1950 to 2100:
-          typical error under 10 arcseconds, worst case about 1 arcminute. Sunrise, sunset and Rahu Kaal match Drik
-          Panchang for Sydney and the Astroved calendar for New York. Preset cities use city-centre coordinates.
+          typical error under 10 arcseconds, worst case about 1 arcminute. Sunrise and sunset use the Sun's upper edge with refraction, as Drik Panchang does. Rahu Kaal matches Drik
+          for Sydney. Calendars using the Sun's centre (for example Astroved) differ by a few minutes. Preset cities use city-centre coordinates.
           Tara and Rahu Kaal are traditional guides, not predictions.
         </p>
       </div>
@@ -200,7 +200,7 @@ function DayView({ now, city }: { now: number; city: City }) {
               <option key={n} value={i}>{i + 1}. {nakLabel(i)}, {LORDS[i % 9]}</option>
             ))}
           </select>
-          <span className="mt-1 block text-xs text-stone-500">Remembered on this phone.</span>
+          <span className="mt-1 block text-xs text-stone-500">Remembered on this device.</span>
         </label>
       </div>
 
